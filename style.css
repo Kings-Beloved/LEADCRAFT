@@ -21,7 +21,7 @@ body {
     background-color: var(--bg-color);
     color: var(--text-primary);
     line-height: 1.6;
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -41,22 +41,18 @@ h1, h2, h3, h4, h5, h6, .brand-font {
     padding: 0.45rem 0;
 }
 
-/* Shared Hero + Navbar Wrapper */
-.main {
-    position: relative;
-    background:
-        linear-gradient(180deg, rgba(10, 12, 11, 0.42) 0%, rgba(10, 12, 11, 0.68) 100%),
-        url("media/lead bg.avif") center / cover no-repeat;
-    border-bottom: 0.3125rem solid var(--lime-bright);
-}
-
-/* Navbar Styling */
+/* Navbar Styling - Transparent inside Hero, Solid White past Hero */
+/* Navbar - Sits over the hero and scrolls away with it (never hovers over hero text) */
 .navbar {
-    background-color: transparent;
-    padding: 1rem 0;
+    position: absolute;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 1030;
-    transition: background-color 0.3s ease, padding 0.3s ease;
+    background-color: transparent;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .navbar-brand {
@@ -65,38 +61,41 @@ h1, h2, h3, h4, h5, h6, .brand-font {
     font-size: 1.5rem;
     color: #ffffff !important;
     letter-spacing: -0.04em;
+    transition: color 0.25s ease;
 }
 
-.brand-dot {
-    color: var(--lime-accent);
+.navbar-brand .brand-dot {
+    color: var(--lime-accent) !important;
 }
 
 .navbar-toggler {
-    border-color: rgba(255, 255, 255, 0.35);
+    border-color: rgba(255, 255, 255, 0.45);
+    transition: border-color 0.25s ease;
 }
 
 .navbar-toggler-icon {
     filter: invert(1) brightness(2);
+    transition: filter 0.25s ease;
 }
 
-.nav-link {
+.navbar .nav-link {
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.9) !important;
+    color: #ffffff !important;
     font-size: 0.9375rem;
     padding: 0.5rem 1rem !important;
     transition: color 0.2s ease;
 }
 
-.nav-link:hover,
-.nav-link.active {
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
     color: var(--lime-bright) !important;
     font-weight: 600;
 }
 
-/* CTA Buttons */
-.btn-custom-dark {
+/* Let's Talk Button in Hero - Same Green as Start a Project */
+.navbar .btn-custom-dark {
     background-color: var(--brand-green);
-    color: #ffffff;
+    color: #ffffff !important;
     font-weight: 600;
     font-size: 0.875rem;
     padding: 0.625rem 1.35rem;
@@ -105,12 +104,90 @@ h1, h2, h3, h4, h5, h6, .brand-font {
     transition: all 0.2s ease;
 }
 
-.btn-custom-dark:hover {
+.navbar .btn-custom-dark:hover {
     background-color: #1e8b1e;
     border-color: #1e8b1e;
-    color: #ffffff;
+    color: #ffffff !important;
     transform: translateY(-1px);
 }
+
+/* After Hero - Fixed White Bar, Black Logo, Black Links, Black Hamburger, Black CTA */
+.navbar.navbar-scrolled {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: #ffffff !important;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.navbar.navbar-scrolled .navbar-brand {
+    color: #000000 !important;
+}
+
+.navbar.navbar-scrolled .navbar-brand .brand-dot {
+    color: var(--brand-green) !important;
+}
+
+.navbar.navbar-scrolled .navbar-toggler {
+    border-color: rgba(0, 0, 0, 0.25);
+}
+
+.navbar.navbar-scrolled .navbar-toggler-icon {
+    filter: none;
+}
+
+.navbar.navbar-scrolled .nav-link {
+    color: #000000 !important;
+}
+
+.navbar.navbar-scrolled .nav-link:hover,
+.navbar.navbar-scrolled .nav-link.active {
+    color: var(--brand-green) !important;
+}
+
+.navbar.navbar-scrolled .btn-custom-dark {
+    background-color: #000000 !important;
+    border-color: #000000 !important;
+    color: #ffffff !important;
+}
+
+.navbar.navbar-scrolled .btn-custom-dark:hover {
+    background-color: #222222 !important;
+    border-color: #222222 !important;
+    color: #ffffff !important;
+}
+
+@media (max-width: 991.98px) {
+    .navbar .navbar-collapse {
+        background-color: #0b0e0c;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 0.75rem;
+        padding: 1rem 1.25rem;
+        margin-top: 0.75rem;
+    }
+
+    .navbar.navbar-scrolled .navbar-collapse {
+        background-color: #ffffff;
+        border-color: var(--border-color);
+    }
+}
+
+/* Shared Hero Wrapper - Flush at the very top, no white space */
+.main {
+    position: relative;
+    min-height: 100vh;
+    margin-top: 0;
+    padding-top: 4.75rem;
+    display: flex;
+    flex-direction: column;
+    background:
+        linear-gradient(180deg, rgba(10, 12, 11, 0.42) 0%, rgba(10, 12, 11, 0.68) 100%),
+        url("media/lead bg.avif") center / cover no-repeat;
+    border-bottom: 0.3125rem solid var(--lime-bright);
+}
+
 
 .btn-lime {
     background-color: var(--lime-bright);
@@ -129,16 +206,19 @@ h1, h2, h3, h4, h5, h6, .brand-font {
     transform: translateY(-1px);
 }
 
-/* Main Hero Section (Transparent inside .main so background is seamless) */
+/* Main Hero Section */
 .main-hero {
     position: relative;
+    flex: 1 0 auto;
+    display: flex;
+    align-items: center;
     padding: 3.5rem 0 4.75rem 0;
     background: transparent;
     overflow: hidden;
 }
 
 .main-hero-title {
-    font-size: clamp(2rem, 3.6vw, 2.5rem); /* Scales up to 40px */
+    font-size: clamp(2rem, 3.6vw, 2.5rem);
     font-weight: 500 !important;
     line-height: 1.12;
     letter-spacing: -0.03em;
@@ -152,7 +232,7 @@ h1, h2, h3, h4, h5, h6, .brand-font {
 .main-hero-subtitle {
     padding-top: 1rem;
     max-width: 33.75rem;
-    font-size: 0.875rem; /* 14px */
+    font-size: 0.875rem;
     line-height: 1.65;
     color: rgba(255, 255, 255, 0.9);
 }
@@ -221,6 +301,35 @@ h1, h2, h3, h4, h5, h6, .brand-font {
     background: transparent;
 }
 
+/* Mobile & Small-Screen Tuning */
+@media (max-width: 767.98px) {
+    .main-hero {
+        padding: 2.25rem 0 2.75rem 0;
+    }
+
+    .main-hero-title {
+        font-size: 2rem;
+        line-height: 1.1;
+    }
+
+    .main-hero-subtitle {
+        font-size: 0.92rem;
+        line-height: 1.55;
+        padding-top: 0.75rem;
+    }
+
+    .start-btn,
+    .explore-btn {
+        width: 100%;
+        padding: 0.65rem 1.15rem;
+        font-size: 0.88rem;
+    }
+
+    .hero-video-wrap {
+        margin-top: 0.25rem;
+    }
+}
+
 /* Lead / Core Pillars Section */
 .lead-section {
     padding: 4.5rem 0;
@@ -232,14 +341,14 @@ h1, h2, h3, h4, h5, h6, .brand-font {
 
 .lead-title {
     font-weight: 500;
-    font-size: clamp(1.75rem, 3.2vw, 2.125rem); /* Scales up to 34px */
+    font-size: clamp(1.75rem, 3.2vw, 2.125rem);
     line-height: 1.15;
     color: var(--text-primary);
 }
 
 .lead-text {
     color: var(--text-secondary);
-    font-size: 0.875rem; /* 14px */
+    font-size: 0.875rem;
     margin-top: 0.75rem;
 }
 
@@ -304,13 +413,13 @@ h1, h2, h3, h4, h5, h6, .brand-font {
 
 .reach-head {
     color: var(--lime-bright);
-    font-size: clamp(1.5rem, 2.8vw, 1.75rem); /* 28px */
+    font-size: clamp(1.5rem, 2.8vw, 1.75rem);
     line-height: 1.15;
 }
 
 .reach-desc {
     color: #d1d5db;
-    font-size: 0.875rem; /* 14px */
+    font-size: 0.875rem;
     max-width: 32.5rem;
 }
 
@@ -337,7 +446,7 @@ h1, h2, h3, h4, h5, h6, .brand-font {
     object-fit: contain;
 }
 
-/* Packages / Pricing Section (QuickBooks-Inspired Clean Cards) */
+/* Packages / Pricing Section */
 .buz-packages {
     padding: 5rem 0;
     background-color: #ffffff;
@@ -346,13 +455,13 @@ h1, h2, h3, h4, h5, h6, .brand-font {
 }
 
 .packages-main-title {
-    font-size: clamp(1.5rem, 2.8vw, 1.75rem); /* 28px */
+    font-size: clamp(1.5rem, 2.8vw, 1.75rem);
     font-weight: 600;
     margin-bottom: 0.25rem;
 }
 
 .package-subtitle {
-    font-size: 0.875rem; /* 14px */
+    font-size: 0.875rem;
     color: var(--text-secondary);
 }
 
@@ -388,14 +497,14 @@ h1, h2, h3, h4, h5, h6, .brand-font {
 }
 
 .package-name {
-    font-size: 1.125rem; /* 18px */
+    font-size: 1.125rem;
     font-weight: 500;
     color: var(--text-primary);
     margin-bottom: 0.5rem;
 }
 
 .package-desc {
-    font-size: 0.8125rem; /* 13px */
+    font-size: 0.8125rem;
     font-weight: 400;
     color: var(--text-secondary);
     min-height: 2.75rem;
@@ -420,7 +529,7 @@ h1, h2, h3, h4, h5, h6, .brand-font {
 
 .price-amount {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 1.75rem; /* 28px */
+    font-size: 1.75rem;
     font-weight: 600;
     color: var(--text-primary);
     line-height: 1.15;
@@ -437,7 +546,7 @@ h1, h2, h3, h4, h5, h6, .brand-font {
     position: relative;
     padding-left: 1rem;
     margin-bottom: 0.6rem;
-    font-size: 0.875rem; /* 14px */
+    font-size: 0.875rem;
     color: #333333;
     line-height: 1.45;
 }
@@ -492,12 +601,12 @@ h1, h2, h3, h4, h5, h6, .brand-font {
 }
 
 .testimonies h2 {
-    font-size: clamp(1.5rem, 2.8vw, 1.75rem); /* 28px */
+    font-size: clamp(1.5rem, 2.8vw, 1.75rem);
     font-weight: 600;
 }
 
 .test-subtitle {
-    font-size: 0.875rem; /* 14px */
+    font-size: 0.875rem;
     color: var(--text-secondary);
     margin-top: 0.5rem;
 }
@@ -517,7 +626,7 @@ h1, h2, h3, h4, h5, h6, .brand-font {
 }
 
 .test-quote {
-    font-size: 0.875rem; /* 14px */
+    font-size: 0.875rem;
     line-height: 1.7;
     color: #222222;
     margin-bottom: 0;
@@ -539,7 +648,7 @@ h1, h2, h3, h4, h5, h6, .brand-font {
 }
 
 .section-title {
-    font-size: clamp(1.5rem, 2.8vw, 1.75rem); /* 28px */
+    font-size: clamp(1.5rem, 2.8vw, 1.75rem);
     font-weight: 500;
     letter-spacing: -0.03em;
 }
@@ -592,13 +701,13 @@ h1, h2, h3, h4, h5, h6, .brand-font {
 }
 
 .work-card-title {
-    font-size: 1.125rem; /* 18px */
+    font-size: 1.125rem;
     font-weight: 500;
     margin-bottom: 0.5rem;
 }
 
 .work-card-desc {
-    font-size: 0.875rem; /* 14px */
+    font-size: 0.875rem;
     color: var(--text-secondary);
     margin-bottom: 0.75rem;
 }
@@ -676,7 +785,7 @@ h1, h2, h3, h4, h5, h6, .brand-font {
 .tool-item span {
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-weight: 600;
-    font-size: 0.875rem; /* 14px */
+    font-size: 0.875rem;
     letter-spacing: -0.02em;
     color: var(--text-primary);
     white-space: nowrap;
@@ -691,7 +800,7 @@ h1, h2, h3, h4, h5, h6, .brand-font {
     }
 }
 
-/* Footer / Let's Talk CTA Section (Matched to Section Typographic Scale) */
+/* Footer / Let's Talk CTA Section */
 .footer-holder {
     position: relative;
     background:
@@ -707,7 +816,7 @@ h1, h2, h3, h4, h5, h6, .brand-font {
     display: inline-block;
     color: var(--brand-green);
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.6875rem; /* Matches .pillar-tag & .section-tag */
+    font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -716,7 +825,7 @@ h1, h2, h3, h4, h5, h6, .brand-font {
 
 .footer-heading {
     color: #ffffff;
-    font-size: clamp(1.5rem, 2.8vw, 1.75rem); /* Matches 28px section headings */
+    font-size: clamp(1.5rem, 2.8vw, 1.75rem);
     font-weight: 600;
     line-height: 1.15;
     letter-spacing: -0.03em;
@@ -725,7 +834,7 @@ h1, h2, h3, h4, h5, h6, .brand-font {
 
 .footer-desc {
     color: rgba(255, 255, 255, 0.84);
-    font-size: 0.875rem; /* Matches 14px body/subtitle scale */
+    font-size: 0.875rem;
     line-height: 1.65;
     max-width: 33.75rem;
     margin-bottom: 0;
@@ -736,7 +845,7 @@ h1, h2, h3, h4, h5, h6, .brand-font {
     color: #ffffff;
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-weight: 600;
-    font-size: 0.875rem; /* Matches .packages-btn & .btn-custom-dark */
+    font-size: 0.875rem;
     padding: 0.75rem 1.4rem;
     border-radius: 0.375rem;
     border: 1.5px solid var(--brand-green);
@@ -756,17 +865,22 @@ h1, h2, h3, h4, h5, h6, .brand-font {
     margin-top: 2.75rem;
     padding-top: 1.25rem;
     color: rgba(255, 255, 255, 0.72);
-    font-size: 0.8125rem; /* Matches 13px .package-desc scale */
+    font-size: 0.8125rem;
 }
 
 /* Responsive Adjustments */
 @media (max-width: 991.98px) {
     .navbar-collapse {
-        background-color: rgba(11, 14, 12, 0.96);
+        background-color: #0b0e0c;
         border: 1px solid rgba(255, 255, 255, 0.12);
         border-radius: 0.75rem;
         padding: 1rem 1.25rem;
         margin-top: 0.75rem;
+    }
+
+    .navbar.navbar-scrolled .navbar-collapse {
+        background-color: #ffffff;
+        border-color: var(--border-color);
     }
 
     .main-hero {
